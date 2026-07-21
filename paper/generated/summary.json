@@ -1,0 +1,44 @@
+{
+  "n_docs": 60,
+  "n_cal": 30,
+  "n_test": 30,
+  "extraction": {
+    "precision": 0.8627777777777776,
+    "recall": 0.8472222222222221,
+    "f1": 0.853057498057498,
+    "exact_match": 0.8166666666666667,
+    "omission_rate": 0.03333333333333333,
+    "hallucination_rate": 0.014682539682539682
+  },
+  "grounding": {
+    "box_acc@0.5": 0.9971830985915493,
+    "box_acc@0.7": 0.9971830985915493,
+    "mean_iou": 0.9971830985915493,
+    "acc_grounded": 0.9915254237288136,
+    "acc_ungrounded": 0.0,
+    "grounding_gap": 0.9915254237288136
+  },
+  "best_ece": {
+    "signal": "grounding",
+    "calibrator": "isotonic",
+    "ece": 0.0,
+    "adaptive_ece": 0.0,
+    "brier": 0.0,
+    "nll": 9.999778782803787e-13
+  },
+  "best_coverage": {
+    "signal": "consensus",
+    "e_aurc": 0.0001636524937331265,
+    "auroc": 0.9798850574712644,
+    "coverage@2%": 1.0,
+    "coverage@5%": 1.0,
+    "e_aurc_ci": "[0.0000, 0.0008]"
+  },
+  "tables": [
+    "calibration.md",
+    "conformal.md",
+    "extraction.md",
+    "grounding.md",
+    "selective.md"
+  ]
+}
