@@ -1,4 +1,6 @@
 {
+  "dataset": "synthetic",
+  "extractor": "mock",
   "n_docs": 60,
   "n_cal": 30,
   "n_test": 30,
@@ -19,12 +21,12 @@
     "grounding_gap": 0.9915254237288136
   },
   "best_ece": {
-    "signal": "grounding",
-    "calibrator": "isotonic",
-    "ece": 0.0,
-    "adaptive_ece": 0.0,
-    "brier": 0.0,
-    "nll": 9.999778782803787e-13
+    "signal": "learned",
+    "calibrator": "histogram",
+    "ece": 0.0001904520060944659,
+    "adaptive_ece": 0.019489588623666832,
+    "brier": 0.01123454040419803,
+    "nll": 0.062179284085265456
   },
   "best_coverage": {
     "signal": "consensus",

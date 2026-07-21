@@ -1,0 +1,46 @@
+{
+  "dataset": "cord",
+  "extractor": "mock",
+  "n_docs": 100,
+  "n_cal": 50,
+  "n_test": 50,
+  "extraction": {
+    "precision": 0.8455031666046371,
+    "recall": 0.8163239038982953,
+    "f1": 0.8296292968375271,
+    "exact_match": 0.8122924782705461,
+    "omission_rate": 0.04075506272144203,
+    "hallucination_rate": 0.005617063492063492
+  },
+  "grounding": {
+    "box_acc@0.5": 0.9967078189300411,
+    "box_acc@0.7": 0.9967078189300411,
+    "mean_iou": 0.9975288303130149,
+    "acc_grounded": 0.9570602807597027,
+    "acc_ungrounded": 0.25,
+    "grounding_gap": 0.7070602807597027
+  },
+  "best_ece": {
+    "signal": "verbalized",
+    "calibrator": "platt",
+    "ece": 0.008908755717208616,
+    "adaptive_ece": 0.04144164651282186,
+    "brier": 0.12097245370356084,
+    "nll": 0.40670622249215166
+  },
+  "best_coverage": {
+    "signal": "combined",
+    "e_aurc": 0.03401779837187479,
+    "auroc": 0.630410115091587,
+    "coverage@2%": 0.1624203821656051,
+    "coverage@5%": 1.0,
+    "e_aurc_ci": "[0.0154, 0.0572]"
+  },
+  "tables": [
+    "calibration.md",
+    "conformal.md",
+    "extraction.md",
+    "grounding.md",
+    "selective.md"
+  ]
+}

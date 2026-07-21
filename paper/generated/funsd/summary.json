@@ -1,0 +1,46 @@
+{
+  "dataset": "funsd",
+  "extractor": "mock",
+  "n_docs": 47,
+  "n_cal": 24,
+  "n_test": 23,
+  "extraction": {
+    "precision": 0.9769582507824387,
+    "recall": 0.942736739779856,
+    "f1": 0.9583862230361156,
+    "exact_match": 0.7726577588903134,
+    "omission_rate": 0.03922987516548233,
+    "hallucination_rate": 0.004078014184397163
+  },
+  "grounding": {
+    "box_acc@0.5": 0.9140893470790378,
+    "box_acc@0.7": 0.9072164948453608,
+    "mean_iou": 0.9180602796087431,
+    "acc_grounded": 0.9981203007518797,
+    "acc_ungrounded": 0.98,
+    "grounding_gap": 0.01812030075187976
+  },
+  "best_ece": {
+    "signal": "consensus",
+    "calibrator": "histogram",
+    "ece": 0.0,
+    "adaptive_ece": 0.006666666666666672,
+    "brier": 0.0033928571428571428,
+    "nll": 0.09546693182095446
+  },
+  "best_coverage": {
+    "signal": "consensus",
+    "e_aurc": 0.0,
+    "auroc": 0.9983277591973244,
+    "coverage@2%": 1.0,
+    "coverage@5%": 1.0,
+    "e_aurc_ci": "[0.0000, 0.0000]"
+  },
+  "tables": [
+    "calibration.md",
+    "conformal.md",
+    "extraction.md",
+    "grounding.md",
+    "selective.md"
+  ]
+}
