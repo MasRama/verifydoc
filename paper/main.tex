@@ -36,10 +36,12 @@ extractors, verbalized and single-sample-consensus confidence are
 uninformative for ranking errors (AUROC $\approx 0.50$), grounding support
 ranks errors strongly (AUROC $0.74$--$0.82$), and a learned fusion is best
 ($0.84$--$0.89$); grounded fields are $84$--$85\%$ correct versus $\sim1\%$
-for ungrounded. We further show that with a weak field extractor the base
-error rate is high enough that distribution-free abstention correctly refuses
-to auto-accept at a $2$--$5\%$ budget --- motivating the selective-risk
-framing over headline accuracy. Code, benchmark, and a reproducible harness
+for ungrounded. We further introduce \textbf{grounding-conditioned conformal
+risk control} --- a Mondrian scheme that conditions the abstention threshold
+on provenance --- and show it recovers a mean $+0.50$ coverage at a fixed
+$5\%$ risk guarantee in the regime a frontier VLM actually exhibits
+(uninformative confidence, provenance-predictive correctness), where pooled
+conformal accepts almost nothing. Code, benchmark, and a reproducible harness
 are released under Apache-2.0.
 \end{abstract}
 
@@ -144,6 +146,29 @@ forces full review at a 2--5\% budget (CORD, RapidOCR).}
 
 Reliability diagrams and risk--coverage curves are in
 \texttt{paper/generated/*/\{reliability,rc\_curves\}.png}.
+
+\subsection{Grounding-conditioned conformal recovers coverage (novel method)}
+In the regime we measured on the frontier VLM --- inflated, near-uninformative
+confidence but provenance-predictive correctness --- a single pooled conformal
+threshold must abstain almost entirely. Conditioning the threshold on grounding
+(a Mondrian scheme with provenance as the taxonomy) accepts the reliable
+well-grounded fields while preserving a per-group finite-sample risk guarantee.
+
+\begin{table}[h]\centering
+\caption{Controlled study ($\alpha{=}0.05$, 200 trials/condition). With an
+uninformative accept score, \textbf{pooled conformal accepts $\approx$0\%},
+while \textbf{grounding-conditioned conformal accepts 33--67\%} of fields ---
+a mean coverage lift of $+0.50$ --- with achieved selective risk held below
+$\alpha$ in every condition. The lift is the grounded fraction the pooled
+policy forfeits.}
+\input{generated/grouped_conformal.tex}
+\end{table}
+
+This is a Neyman--Pearson-style gain from conditioning: when a covariate
+(provenance) predicts correctness but the base score does not, group-wise
+thresholds dominate a pooled threshold at equal risk. To our knowledge this is
+the first use of provenance as the conditioning taxonomy for conformal risk
+control in document extraction.
 
 \subsection{Reference: strong extractor (synthetic)}
 \begin{table}[h]\centering
