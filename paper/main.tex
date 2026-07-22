@@ -230,11 +230,31 @@ Mondrian/group-conditional scheme, \S5) preserves a finite-sample per-group
 risk guarantee while accepting well-grounded fields at a lower bar --- lifting
 coverage at the same target risk (\S Experiments).
 
+\subsection{Labeling reliability}
+Benchmark correctness labels are derived automatically where gold values exist;
+we quantify their stability by scoring the same real predictions under two
+protocols (strict exact-match vs schema-typed) and reporting Cohen's $\kappa$
+(Table~\ref{tab:iaa}). Structured/numeric labels are robust ($\kappa=0.78$ on
+CORD) but free-text correctness is highly protocol-dependent ($\kappa=0.10$ on
+FUNSD) --- motivating human labeling with reported inter-annotator agreement
+for semantic fields, for which we ship the tooling (\texttt{verifydoc iaa};
+Cohen's/Fleiss' $\kappa$) and a labeling guide.
+
+\begin{table}[h]\centering
+\caption{Labeling reliability: agreement between two automatic scoring
+protocols (an honest lower-bound proxy for human IAA). \label{tab:iaa}}
+\input{generated/annotator_agreement.tex}
+\end{table}
+
 \section{Limitations}
-The floor field-extractor (label search over OCR text) has low recall, so the
-real-extractor operating points are conservative; a structured API-VLM row
-(released, key-gated) is the natural strengthening, along with larger $N$ and
-human-labeled correctness with inter-annotator agreement.
+The floor field-extractor (label search over OCR text) has low recall, so its
+real-extractor operating points are conservative. Grounding-conditioned
+conformal helps only where provenance is discriminative and a non-trivial
+ungrounded fraction exists (strong on FUNSD, limited on short-numeric CORD),
+and its field-level guarantee is marginal under field-within-document
+correlation. Correctness labels are automatic; human labeling with IAA
+(tooling shipped) is the natural strengthening, along with larger annotated
+$N$ and the dots.ocr / additional-VLM extractor rows.
 
 \section{Broader Impact and Release}
 VerifyDoc routes uncertain fields to review with provenance, reducing silent
