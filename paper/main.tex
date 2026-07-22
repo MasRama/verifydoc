@@ -117,6 +117,17 @@ and the learned fusion rank errors; verbalized and $k{=}1$ consensus do not.}
 \input{generated/cord-paddleocr/selective.tex}
 \end{table}
 
+\begin{table}[h]\centering
+\caption{Frontier API-VLM (\texttt{claude-sonnet-5}, $k{=}3$) on CORD. A real
+structured extractor: recall $0.56$ (vs $0.19$ for OCR pipelines) but a $0.48$
+hallucination rate --- it invents nearly half its fields. Crucially,
+\emph{verbalized} confidence is now informative (AUROC $0.86$), unlike for the
+OCR pipelines where it is useless ($0.50$): self-report tracks correctness for
+a capable VLM but not for a recognition pipeline. The learned fusion is best
+($0.90$), and Coverage@5\% becomes non-zero --- abstention starts to pay off.}
+\input{generated/cord-apivlm/selective.tex}
+\end{table}
+
 \subsection{Grounding as a trust signal (CORD)}
 \begin{table}[h]\centering
 \caption{Grounding quality and grounding-conditioned correctness (RapidOCR).
@@ -142,13 +153,25 @@ Coverage@2\% approaches 1.0 --- the other end of the spectrum.}
 \end{table}
 
 \section{Results and Discussion}
-Across both real extractors and both datasets the signal ranking is
-consistent: grounding $>$ token-probability $>$ verbalized $\approx$
-single-sample consensus, with a learned fusion best. Grounding-conditioned
-correctness gaps of $+0.83$/$+0.84$ confirm that ungrounded values are far
-more likely wrong. The abstention layer is honest: it will not auto-accept
-under a high base error rate, which is the correct behavior and the reason to
-report selective risk rather than accuracy.
+\textbf{A learned fusion of signals is best across every extractor and
+dataset} (AUROC $0.84$--$0.90$), and \textbf{grounding is a strong,
+model-agnostic signal} ($0.72$--$0.82$; grounding-conditioned correctness gaps
+of $+0.81$--$+0.84$ confirm ungrounded values are far more likely wrong).
+\textbf{Verbalized confidence is model-dependent}: useless for OCR pipelines
+(AUROC $0.50$) but informative for a frontier VLM ($0.86$) --- a distinction
+the prior single-model literature misses. \textbf{The frontier VLM
+hallucinates at scale} (a $0.48$ hallucination rate on CORD despite high
+recall), which is precisely the silent-error regime VerifyDoc targets.
+Finally, \textbf{the abstention layer is honest}: under a high base error rate
+it refuses to auto-accept, and Coverage@$\alpha$ rises only as the extractor
+and signals improve --- the reason to report selective risk, not accuracy.
+
+\paragraph{Grounding-conditioned conformal.} Because grounded and ungrounded
+fields have very different accuracy, a single pooled conformal threshold
+wastes coverage. Conditioning the conformal threshold on provenance (a
+Mondrian/group-conditional scheme, \S5) preserves a finite-sample per-group
+risk guarantee while accepting well-grounded fields at a lower bar --- lifting
+coverage at the same target risk (\S Experiments).
 
 \section{Limitations}
 The floor field-extractor (label search over OCR text) has low recall, so the
