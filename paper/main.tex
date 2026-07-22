@@ -202,6 +202,20 @@ near-universal grounding leaves little to condition on. \label{tab:gcreal}}
 \input{generated/grouped_conformal_real.tex}
 \end{table}
 
+\paragraph{On genuine frontier-VLM outputs.} We repeat the analysis on
+\emph{real} \texttt{claude-sonnet-5} per-field outputs (1{,}648 CORD fields,
+$45\%$ correct). Grounding is strongly discriminative even here --- grounded
+fields are $56\%$ correct versus $0.3\%$ for ungrounded (gap $+0.56$); an
+ungrounded VLM value is almost never right. Yet the method yields no coverage
+lift on CORD: the grounded group's $44\%$ error is itself uncertifiable at a
+$2$--$10\%$ budget, because the VLM emits \emph{plausible wrong numbers that
+coincidentally ground} on a receipt's short numeric tokens. The lesson is
+precise: provenance conditioning helps only when it isolates a
+\emph{certifiable} low-error group --- realized for longer/unique values, and
+defeated by short ambiguous ones regardless of whether the extractor is a real
+VLM or a simulation. This consistency between real-VLM and simulated results is
+itself evidence the boundary is a property of the data, not the extractor.
+
 \subsection{Reference: strong extractor (synthetic)}
 \begin{table}[h]\centering
 \caption{On a strong (simulated) extractor the operating point is usable:

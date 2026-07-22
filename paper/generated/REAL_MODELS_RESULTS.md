@@ -73,6 +73,21 @@ simulated extractor) shows the other end (Coverage@2% ≈ 1.0).
 The learned fusion wins everywhere; grounding is reliably strong; verbalized
 only works for the capable VLM.
 
+### Genuine VLM per-field study (method on real model outputs)
+
+From a per-field dump of `claude-sonnet-5` on 1,648 CORD fields
+(`scripts/apivlm_perfield.py`, cached in `data/apivlm_perfield.json`):
+
+- Grounding is strongly discriminative on real VLM output: **grounded 56.3%
+  correct vs ungrounded 0.3%** (gap +0.56); verbalized AUROC 0.84.
+- **But grounding-conditioned conformal yields no coverage lift on CORD**: the
+  grounded group's 44% error is uncertifiable at a 2–10% budget, because the
+  VLM emits plausible wrong numbers that coincidentally ground on short numeric
+  tokens. The method needs conditioning to isolate a *certifiable* low-error
+  group — realized for FUNSD-style longer values, defeated by short ones. The
+  real-VLM and simulated results agree, so the boundary is a data property, not
+  an extractor artifact.
+
 ## dots.ocr (VLM) — deferred to vllm serving
 
 Status: **partially validated, not run at scale.** The model loads and
