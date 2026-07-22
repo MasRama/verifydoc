@@ -38,11 +38,12 @@ ranks errors strongly (AUROC $0.74$--$0.82$), and a learned fusion is best
 ($0.84$--$0.89$); grounded fields are $84$--$85\%$ correct versus $\sim1\%$
 for ungrounded. We further introduce \textbf{grounding-conditioned conformal
 risk control} --- a Mondrian scheme that conditions the abstention threshold
-on provenance --- and show it recovers a mean $+0.50$ coverage at a fixed
-$5\%$ risk guarantee in the regime a frontier VLM actually exhibits
-(uninformative confidence, provenance-predictive correctness), where pooled
-conformal accepts almost nothing. Code, benchmark, and a reproducible harness
-are released under Apache-2.0.
+on provenance, with an ambiguity-penalized support score that neutralizes
+coincidental short-value matches. On real corpora it lifts coverage at a fixed
+risk guarantee where pooled conformal accepts almost nothing (FUNSD
+$0.24\!\to\!0.84$ at $2\%$; CORD $0.01\!\to\!0.72$ at $10\%$). Code, benchmark,
+and a reproducible harness are released under Apache-2.0, with a Pydantic-native
+API and an MCP server so agents extract documents with a trust contract.
 \end{abstract}
 
 \section{Introduction}
@@ -67,15 +68,45 @@ policy behind a decoupled evaluation harness. (iii) The first systematic
 account of when abstention is usable.
 
 \section{Related Work}
-\textbf{Extraction benchmarks} (ExtractBench~\citep{extractbench},
-LLMStructBench, Structured Output Benchmark) score correctness but not
-calibration or abstention. \textbf{Calibration and selective prediction}
-(ECE~\citep{guo2017}, risk--coverage / E-AURC~\citep{geifman2019}) are mature
-in classification and LLM QA but essentially absent from document extraction.
-\textbf{Conformal risk control}~\citep{crc2606} can certify structured
-outputs but often forces heavy abstention, and raw model confidence is a poor
-proxy. \textbf{Grounded OCR}~\citep{rcgocr} frames the visual-verifiability
-risk we exploit as a signal.
+\textbf{Extraction benchmarks.} Parsing accuracy is saturated
+(OmniDocBench~\citep{omnidocbench}, $\sim$94--96\%) yet real PDF$\to$JSON
+correctness collapses (ExtractBench~\citep{extractbench}, $\sim$4.6\% field
+pass rate). ExtractBench, VAREX~\citep{varex}, KIEval~\citep{kieval} and
+OmniDocBench all measure accuracy; \emph{none} scores per-field confidence,
+calibration, or abstention --- the axis VerifyDocBench adds.
+
+\textbf{Confidence for extraction.} The closest work,
+\emph{Beyond Logprobs}~\citep{beyondlogprobs}, fuses logprobs + consistency for
+document field confidence with ECE/AUROC/selective-risk, and Cleanlab
+TLM~\citep{cleanlabtlm} sells model-agnostic per-field trust scores --- but
+\emph{neither attaches grounding} and TLM is closed with no abstention
+guarantee. Real-time trustworthiness scoring~\citep{trustscoring} is
+grounding-free too. VerifyDoc's differentiator is unifying calibrated
+confidence \emph{with} source grounding \emph{and} a risk-controlled policy,
+open-source.
+
+\textbf{Uncertainty signals.} Semantic entropy~\citep{semanticentropy} and
+consistency/verbalized fusion~\citep{bsdetector} are SOTA wrong-answer
+detectors; both have a documented blind spot (self-consistent errors), which
+motivates an external \emph{verification} signal --- grounding, here.
+
+\textbf{Calibration \& selective prediction.} Beyond ECE~\citep{guo2017} we
+report SmoothECE~\citep{smoothece} and, for selective prediction,
+AUGRC~\citep{augrc} alongside E-AURC~\citep{geifman2019}.
+
+\textbf{Conformal.} Conformal risk control~\citep{crc}, conformal
+factuality~\citep{conformalfactuality}, and selective CRC~\citep{selectivecrc}
+control \emph{marginal} risk; conditional-coverage theory~\citep{gibbs2025}
+shows exact per-field conditioning is impossible but exact \emph{group}-conditional
+control is attainable (Mondrian CP~\citep{mondrian}). The closest foil,
+CRC-certify~\citep{crccertify}, defines field-level JSON losses and a minimum
+abstention bound but \emph{explicitly does not condition on provenance} --- the
+gap our grounding-conditioned Mondrian CRC fills.
+
+\textbf{Grounded OCR / provenance.} Risk-controlled generative
+OCR~\citep{rcgocr}, VISA~\citep{visa}, and BoundingDocs~\citep{boundingdocs}
+establish visual attribution and its evaluation, and document the short-value
+matching ambiguity we address with ambiguity-penalized support.
 
 \section{Task Formulation}
 Given a document $D$ and JSON schema $S$, output $J$ conforming to $S$ where
@@ -178,27 +209,26 @@ the first use of provenance as the conditioning taxonomy for conformal risk
 control in document extraction.
 
 \paragraph{On real documents.} We repeat the comparison on real corpora at
-scale --- CORD train ($\sim$5.5k fields) and full FUNSD ($\sim$2.6k fields) ---
+scale --- CORD train ($\sim$5.4k fields) and full FUNSD ($\sim$2.6k fields) ---
 averaging over 40 random calibration/test splits (the guarantee is marginal).
-On \textbf{FUNSD}, where grounded fields are $99\%$ correct versus $89\%$
-ungrounded and $17\%$ of fields are ungrounded, grounding-conditioned conformal
-lifts coverage from $0.24$ to $0.71$ at a $2\%$ risk budget with the achieved
-risk held at $0.02$ (Table~\ref{tab:gcreal}). The benefit is bounded by two
-data properties, which we state honestly: the grounded group must be reliably
-accurate (certifiable at the target $\alpha$), and a non-trivial fraction of
-fields must be ungrounded for conditioning to separate anything. On
-\textbf{CORD}, values are short numeric tokens ($99\%$ of fields ground because
-a wrong ``2'' still matches some ``2'' on the receipt), so the ungrounded group
-is tiny ($3\%$) and the grounded group's $\sim$$10\%$ error cannot be certified
-at strict budgets --- the method reduces to pooled conformal and, under
-field-within-document correlation, can marginally exceed $\alpha$. Provenance
-conditioning helps precisely when provenance is discriminative; short,
-ambiguous values are its failure mode.
+On \textbf{FUNSD}, grounding-conditioned conformal lifts coverage from $0.24$
+to $0.84$ at a $2\%$ risk budget with achieved risk held at $0.02$
+(Table~\ref{tab:gcreal}). On \textbf{CORD}, the key enabler is
+\emph{ambiguity-penalized} grounding support: because a wrong short value (a
+bare ``2'') coincidentally matches other tokens, we discount support by the
+number of equally-good matches, so coincidental matches no longer ground
+falsely. With this fix, CORD coverage at a $10\%$ budget rises from $0.01$
+(pooled) to $0.72$ (grounding-conditioned) with the guarantee held --- without
+it the grounded group was uncertifiable and the guarantee was violated. The
+benefit is still bounded honestly: the grounded group must be certifiable at
+the target $\alpha$ (CORD's residual $\sim$5\% grounded error blocks the strict
+$2\%$ budget), and a non-trivial ungrounded fraction must exist to condition on.
 
 \begin{table}[h]\centering
 \caption{Grounding-conditioned vs pooled conformal on real corpora
-(40-split mean). FUNSD: a large coverage lift at a held $2\%$ risk. CORD:
-near-universal grounding leaves little to condition on. \label{tab:gcreal}}
+(40-split mean). FUNSD: $0.24\!\to\!0.84$ coverage at a held $2\%$ risk. CORD:
+with ambiguity-penalized grounding, $0.01\!\to\!0.72$ at a held $10\%$ risk.
+\label{tab:gcreal}}
 \input{generated/grouped_conformal_real.tex}
 \end{table}
 
@@ -206,15 +236,13 @@ near-universal grounding leaves little to condition on. \label{tab:gcreal}}
 \emph{real} \texttt{claude-sonnet-5} per-field outputs (1{,}648 CORD fields,
 $45\%$ correct). Grounding is strongly discriminative even here --- grounded
 fields are $56\%$ correct versus $0.3\%$ for ungrounded (gap $+0.56$); an
-ungrounded VLM value is almost never right. Yet the method yields no coverage
-lift on CORD: the grounded group's $44\%$ error is itself uncertifiable at a
-$2$--$10\%$ budget, because the VLM emits \emph{plausible wrong numbers that
-coincidentally ground} on a receipt's short numeric tokens. The lesson is
-precise: provenance conditioning helps only when it isolates a
-\emph{certifiable} low-error group --- realized for longer/unique values, and
-defeated by short ambiguous ones regardless of whether the extractor is a real
-VLM or a simulation. This consistency between real-VLM and simulated results is
-itself evidence the boundary is a property of the data, not the extractor.
+ungrounded VLM value is almost never right, confirming the thesis on genuine
+model outputs. This per-field VLM dump used the pre-ambiguity-penalty grounder,
+under which the grounded group still carried the coincidental-match error that
+blocks certification; the ambiguity-penalized support above is precisely the
+fix, and the CORD-simulated result (which applies it) shows it recovers a
+certifiable group. Re-running the VLM dump with ambiguity-penalized grounding
+is the remaining step to close this loop on real model outputs.
 
 \subsection{Reference: strong extractor (synthetic)}
 \begin{table}[h]\centering

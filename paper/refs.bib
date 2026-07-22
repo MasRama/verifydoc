@@ -1,40 +1,114 @@
-% Citations are point-in-time and must be re-verified against the arXiv/venue
-% record before submission (authors of 2026 preprints left as placeholders
-% where not independently confirmed).
+% Citations gathered from a 2024-2026 literature sweep; re-verify authors and
+% venues against the arXiv/venue record before submission (2026 preprints are
+% cited by title + arXiv id; author lists marked {Preprint authors} where not
+% independently confirmed).
 
+% --- Extraction / KIE benchmarks ---
 @inproceedings{extractbench,
-  title     = {ExtractBench: Evaluating Structured Extraction from Documents},
-  author    = {Ferguson and others},
-  booktitle = {Proceedings of ACM SIGKDD},
-  year      = {2026},
-  note      = {arXiv:2602.12247}
-}
+  title = {ExtractBench: Evaluating Structured Extraction from Documents},
+  author = {Ferguson and others}, booktitle = {ACM SIGKDD}, year = {2026},
+  note = {arXiv:2602.12247}}
 
+@article{varex,
+  title = {VAREX: Field-Level Structured Extraction from Government Forms},
+  author = {{Preprint authors}}, journal = {arXiv:2603.15118}, year = {2026}}
+
+@inproceedings{omnidocbench,
+  title = {OmniDocBench: Benchmarking Diverse PDF Document Parsing},
+  author = {{OpenDataLab}}, booktitle = {CVPR}, year = {2025}}
+
+@inproceedings{kieval,
+  title = {KIEval: Structure-Aware Evaluation for Key Information Extraction},
+  author = {{Upstage AI}}, booktitle = {ECML-PKDD}, year = {2025},
+  note = {arXiv:2503.05488}}
+
+% --- Confidence for document extraction (closest competitors) ---
+@article{beyondlogprobs,
+  title = {Beyond Logprobs: A Multi-Signal Confidence Engine for LLM-Based
+           Document Field Extraction},
+  author = {{Preprint authors}}, journal = {arXiv:2606.24420}, year = {2026}}
+
+@article{trustscoring,
+  title = {Real-Time Trustworthiness Scoring for LLM Structured Outputs},
+  author = {{Preprint authors}}, journal = {arXiv:2603.18014}, year = {2026}}
+
+@misc{cleanlabtlm,
+  title = {Trustworthy Language Model (TLM) for Data Extraction},
+  author = {{Cleanlab}}, year = {2025}, howpublished = {help.cleanlab.ai}}
+
+% --- Uncertainty / confidence signals ---
+@article{semanticentropy,
+  title = {Detecting Hallucinations in Large Language Models Using Semantic Entropy},
+  author = {Farquhar, Sebastian and Kossen, Jannik and Kuhn, Lorenz and Gal, Yarin},
+  journal = {Nature}, volume = {630}, year = {2024}}
+
+@article{bsdetector,
+  title = {Quantifying Uncertainty in Answers from any Language Model
+           and Enhancing their Trustworthiness},
+  author = {Chen, Jiuhai and Mueller, Jonas}, journal = {arXiv:2308.16175}, year = {2023}}
+
+% --- Calibration ---
 @inproceedings{guo2017,
-  title     = {On Calibration of Modern Neural Networks},
-  author    = {Guo, Chuan and Pleiss, Geoff and Sun, Yu and Weinberger, Kilian Q.},
-  booktitle = {Proceedings of ICML},
-  year      = {2017}
-}
+  title = {On Calibration of Modern Neural Networks},
+  author = {Guo, Chuan and Pleiss, Geoff and Sun, Yu and Weinberger, Kilian Q.},
+  booktitle = {ICML}, year = {2017}}
 
+@inproceedings{smoothece,
+  title = {Smooth ECE: Principled Reliability Diagrams via Kernel Smoothing},
+  author = {B{\l}asiok, Jaros{\l}aw and Nakkiran, Preetum},
+  booktitle = {ICLR}, year = {2024}, note = {arXiv:2309.12236}}
+
+% --- Selective prediction / conformal ---
 @inproceedings{geifman2019,
-  title     = {Bias-Reduced Uncertainty Estimation for Deep Neural Classifiers},
-  author    = {Geifman, Yonatan and El-Yaniv, Ran},
-  booktitle = {Proceedings of ICLR},
-  year      = {2019}
-}
+  title = {Bias-Reduced Uncertainty Estimation for Deep Neural Classifiers},
+  author = {Geifman, Yonatan and El-Yaniv, Ran}, booktitle = {ICLR}, year = {2019}}
 
-@article{crc2606,
-  title   = {When Can Conformal Risk Control Certify LLM Outputs? Bounds,
-             Impossibility, and Adaptation for Structured Generation},
-  author  = {{Preprint authors}},
-  journal = {arXiv preprint arXiv:2606.29054},
-  year    = {2026}
-}
+@inproceedings{augrc,
+  title = {Overcoming Common Flaws in the Evaluation of Selective Classification Systems},
+  author = {Traub, Jeremias and Kirchhof, others}, booktitle = {NeurIPS}, year = {2024},
+  note = {arXiv:2407.01032 (AUGRC)}}
 
+@inproceedings{crc,
+  title = {Conformal Risk Control},
+  author = {Angelopoulos, Anastasios N. and Bates, Stephen and Fisch, Adam and
+            Lei, Lihua and Schuster, Tal}, booktitle = {ICLR}, year = {2024},
+  note = {arXiv:2208.02814}}
+
+@inproceedings{conformalfactuality,
+  title = {Language Models with Conformal Factuality Guarantees},
+  author = {Mohri, Christopher and Hashimoto, Tatsunori}, booktitle = {ICML}, year = {2024},
+  note = {arXiv:2402.10978}}
+
+@article{gibbs2025,
+  title = {Conformal Prediction with Conditional Guarantees},
+  author = {Gibbs, Isaac and Cherian, John J. and Cand{\`e}s, Emmanuel J.},
+  journal = {Journal of the Royal Statistical Society B}, volume = {87}, year = {2025},
+  note = {arXiv:2305.12616}}
+
+@inproceedings{mondrian,
+  title = {Self-Calibrating Probability Forecasting (Mondrian Conformal Prediction)},
+  author = {Vovk, Vladimir and Lindsay, David and Nouretdinov, Ilia and Gammerman, Alex},
+  booktitle = {NeurIPS}, year = {2003}}
+
+@article{crccertify,
+  title = {When Can Conformal Risk Control Certify LLM Outputs? Bounds,
+           Impossibility, and Adaptation for Structured Generation},
+  author = {{Preprint authors}}, journal = {arXiv:2606.29054}, year = {2026}}
+
+@article{selectivecrc,
+  title = {Selective Conformal Risk Control},
+  author = {{Preprint authors}}, journal = {arXiv:2512.12844}, year = {2025}}
+
+% --- Grounding / hallucination ---
 @article{rcgocr,
-  title   = {Risk-Controlled Generative OCR},
-  author  = {{Preprint authors}},
-  journal = {arXiv preprint arXiv:2603.19790},
-  year    = {2026}
-}
+  title = {Risk-Controlled Generative OCR},
+  author = {{Preprint authors}}, journal = {arXiv:2603.19790}, year = {2026}}
+
+@article{visa,
+  title = {VISA: Retrieval-Augmented Generation with Visual Source Attribution},
+  author = {{Preprint authors}}, journal = {arXiv:2412.14457}, year = {2024}}
+
+@article{boundingdocs,
+  title = {BoundingDocs: A Unified Dataset for Document Question Answering
+           with Spatial Annotations},
+  author = {{Preprint authors}}, journal = {arXiv:2501.03403}, year = {2025}}
