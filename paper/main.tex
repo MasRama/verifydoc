@@ -177,6 +177,31 @@ thresholds dominate a pooled threshold at equal risk. To our knowledge this is
 the first use of provenance as the conditioning taxonomy for conformal risk
 control in document extraction.
 
+\paragraph{On real documents.} We repeat the comparison on real corpora at
+scale --- CORD train ($\sim$5.5k fields) and full FUNSD ($\sim$2.6k fields) ---
+averaging over 40 random calibration/test splits (the guarantee is marginal).
+On \textbf{FUNSD}, where grounded fields are $99\%$ correct versus $89\%$
+ungrounded and $17\%$ of fields are ungrounded, grounding-conditioned conformal
+lifts coverage from $0.24$ to $0.71$ at a $2\%$ risk budget with the achieved
+risk held at $0.02$ (Table~\ref{tab:gcreal}). The benefit is bounded by two
+data properties, which we state honestly: the grounded group must be reliably
+accurate (certifiable at the target $\alpha$), and a non-trivial fraction of
+fields must be ungrounded for conditioning to separate anything. On
+\textbf{CORD}, values are short numeric tokens ($99\%$ of fields ground because
+a wrong ``2'' still matches some ``2'' on the receipt), so the ungrounded group
+is tiny ($3\%$) and the grounded group's $\sim$$10\%$ error cannot be certified
+at strict budgets --- the method reduces to pooled conformal and, under
+field-within-document correlation, can marginally exceed $\alpha$. Provenance
+conditioning helps precisely when provenance is discriminative; short,
+ambiguous values are its failure mode.
+
+\begin{table}[h]\centering
+\caption{Grounding-conditioned vs pooled conformal on real corpora
+(40-split mean). FUNSD: a large coverage lift at a held $2\%$ risk. CORD:
+near-universal grounding leaves little to condition on. \label{tab:gcreal}}
+\input{generated/grouped_conformal_real.tex}
+\end{table}
+
 \subsection{Reference: strong extractor (synthetic)}
 \begin{table}[h]\centering
 \caption{On a strong (simulated) extractor the operating point is usable:
